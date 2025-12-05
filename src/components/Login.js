@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import auth from "../config/firebase";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [data, setdata] = useState({
@@ -15,6 +16,9 @@ const Login = () => {
   const handleChange = (e) => {
     setdata({ ...data, [e.target.name]: e.target.value });
   };
+
+
+  const navigate = useNavigate();
 
   // handle submit
   const handleSubmit = async (e) => {
@@ -37,7 +41,7 @@ const Login = () => {
 
       console.log("User Logged In:", res.user);
       alert("Login Successful!");
-
+navigate("/dashboard");
       // Clear fields
       setdata({
         email: "",
